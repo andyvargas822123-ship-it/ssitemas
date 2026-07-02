@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Anatomía Humana Interactivo | Profesional Pink</title>
+    <style>
+        :root {
+            --rosa-fondo: #fff0f3;
+            --rosa-tarjeta: #ffffff;
+            --rosa-pastel: #ffccd5;
+            --rosa-medio: #ffb3c1;
+            --rosa-oscuro: #c97a8e;
+            --rosa-acento: #ff4d6d;
+            --texto-principal: #3c2a2d;
+            --texto-secundario: #70555a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--rosa-fondo);
+            color: var(--texto-principal);
+            line-height: 1.6;
+        }
+
+        /* --- MENÚ DE NAVEGACIÓN FIJO --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 240, 243, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(201, 122, 142, 0.15);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--rosa-oscuro);
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--texto-secundario);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--rosa-pastel);
+            color: var(--rosa-acento);
+        }
+
+        /* --- SECCIÓN HERO OPTIMIZADA --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffe3e7 0%, #ffb7c5 100%);
+            padding: 120px 20px 60px 20px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        @media (max-width: 950px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-gallery {
+                margin: 0 auto;
+            }
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(201, 122, 142, 0.3);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #70555a;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .btn-explorer {
+            display: inline-block;
+            padding: 14px 28px;
+            background-color: var(--rosa-acento);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-explorer:hover {
+            transform: translateY(-2px);
+            background-color: #e03a5a;
+        }
+
+        /* --- NUEVO VISUALIZADOR DE SISTEMAS EN EL HERO --- */
+        .hero-gallery {
+            width: 100%;
+            max-width: 450px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 15px 35px rgba(201, 122, 142, 0.15);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .gallery-display {
+            width: 100%;
+            height: 75%;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .gallery-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .gallery-display img.active {
+            opacity: 1;
+        }
+
+        .gallery-caption {
+            background: rgba(255, 255, 255, 0.9);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--rosa-oscuro);
+            font-size: 1.1rem;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .control-dot {
+            padding: 6px 12px;
+            background: white;
+            border: 1px solid var(--rosa-pastel);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--texto-secundario);
+            transition: all 0.2s ease;
+        }
+
+        .control-dot.active, .control-dot:hover {
+            background: var(--rosa-acento);
+            color: white;
+            border-color: var(--rosa-acento);
+        }
+
+        /* --- CARDS DE LOS SISTEMAS DETALLADOS --- */
+        .container {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .sistema-card {
+            background-color: var(--rosa-tarjeta);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(201, 122, 142, 0.08);
+            border: 1px solid rgba(255, 204, 213, 0.4);
+            scroll-margin-top: 100px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .sistema-card { grid-template-columns: 1fr; }
+        }
+
+        .sistema-info h2 {
+            font-size: 2.2rem;
+            color: var(--rosa-oscuro);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sistema-info p {
+            color: var(--texto-secundario);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .detalles-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .detalle-item {
+            background-color: var(--rosa-fondo);
+            padding: 15px;
+            border-radius: 14px;
+            border-left: 4px solid var(--rosa-medio);
+        }
+
+        .detalle-item h4 {
+            color: var(--texto-principal);
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .detalle-item p { font-size: 0.88rem; margin: 0; }
+
+        .sistema-img-container {
+            width: 100%;
+            height: 350px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 4px solid var(--rosa-pastel);
+            box-shadow: 0 8px 20px rgba(201, 122, 142, 0.1);
+        }
+
+        .sistema-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .sistema-img-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .btn-subir {
+            grid-column: 1 / -1;
+            justify-self: start;
+            text-decoration: none;
+            color: var(--rosa-oscuro);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .btn-subir:hover { color: var(--rosa-acento); }
+
+        footer {
+            background-color: var(--rosa-oscuro);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">ANATOMÍA.🌸</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#oseo">Óseo</a></li>
+                    <li><a href="#muscular">Muscular</a></li>
+                    <li><a href="#circulatorio">Circulatorio</a></li>
+                    <li><a href="#nervioso">Nervioso</a></li>
+                    <li><a href="#digestivo">Digestivo</a></li>
+                    <li><a href="#respiratorio">Respiratorio</a></li>
+                    <li><a href="#endocrino">Endocrino</a></li>
+                    <li><a href="#linfatico">Linfático</a></li>
+                    <li><a href="#urinario">Urinario</a></li>
+                    <li><a href="#reproductor">Reproductor</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>Tu Guía de Anatomía</h1>
+                <p>Domina el estudio del cuerpo humano de forma clara y estructurada. Explora las funciones, características y secretos de cada sistema biológico.</p>
+                <a href="#oseo" class="btn-explorer">Explorar Todos los Sistemas</a>
+            </div>
+
+            <div class="hero-gallery">
+                <div class="gallery-display">
+                    <img id="img-0" class="active" src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\WhatsApp Image 2026-06-23 at 10.32.33 PM.jpeg" alt="Esqueleto Humano">
+                    <img id="img-1" src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\WhatsApp Image 2026-06-23 at 10.32.32 PM.jpeg" alt="Fibras Musculares">
+                    <img id="img-2" src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Captura de pantalla 2026-06-23 225902.png" alt="Sistema Cardiovascular">
+                    <img id="img-3" src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_fx8hwefx8hwefx8h.png" alt="Cerebro y Nervios">
+                    <div class="gallery-caption" id="gallery-title">Sistema Óseo</div>
+                </div>
+                <div class="gallery-controls">
+                    <span class="control-dot active" onclick="switchSystem(0, 'Sistema Óseo')">Óseo</span>
+                    <span class="control-dot" onclick="switchSystem(1, 'Sistema Muscular')">Muscular</span>
+                    <span class="control-dot" onclick="switchSystem(2, 'Circulatorio')">Circulatorio</span>
+                    <span class="control-dot" onclick="switchSystem(3, 'Sistema Nervioso')">Nervioso</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <section id="oseo" class="sistema-card">
+            <div class="sistema-info">
+                <h2>🦴 Sistema Óseo</h2>
+                <p>Armazón sólido y dinámico compuesto por tejido óseo y cartilaginoso. Soporta el peso corporal, resguarda órganos internos y asiste al movimiento corporal coordinado.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>Sostén</h4><p>Soporte rígido para los tejidos blandos.</p></div>
+                    <div class="detalle-item"><h4>206 Huesos</h4><p>Total de piezas óseas adultas.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_4t73nt4t73nt4t73.png" alt="Modelo Óseo Médico">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+        <section id="muscular" class="sistema-card">
+            <div class="sistema-info">
+                <h2>💪 Sistema Muscular</h2>
+                <p>Conjunto de más de 650 músculos cuya función primordial es contraerse para generar movimiento voluntario o involuntario, además de proporcionar calor corporal.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>Locomoción</h4><p>Efectúa el movimiento de extremidades.</p></div>
+                    <div class="detalle-item"><h4>3 Tipos</h4><p>Músculo esquelético, cardíaco y liso.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_axvryhaxvryhaxvr (1).png" alt="Fibras musculares y rendimiento">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+        <section id="circulatorio" class="sistema-card">
+            <div class="sistema-info">
+                <h2>❤️ Sistema Circulatorio</h2>
+                <p>Red de transporte continuo compuesta por el corazón y los vasos sanguíneos. Es el encargado de distribuir oxígeno, hormonas y nutrientes a cada célula.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>El Motor</h4><p>El corazón bombea sangre sin interrupciones.</p></div>
+                    <div class="detalle-item"><h4>Vasos</h4><p>Compuesto por arterias, venas y capilares.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_lwr3l7lwr3l7lwr3.png" alt="Flujo circulatorio y hematología">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+        <section id="nervioso" class="sistema-card">
+            <div class="sistema-info">
+                <h2>🧠 Sistema Nervioso</h2>
+                <p>El centro de mando del cuerpo. Recibe estímulos del entorno, procesa la información y emite respuestas mediante impulsos bioeléctricos de alta velocidad.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>Cerebro</h4><p>Órgano rey que coordina las funciones.</p></div>
+                    <div class="detalle-item"><h4>Neuronas</h4><p>Células especializadas en transmisión.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_sh56yhsh56yhsh56.png" alt="Conexiones neuronales del cerebro">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+        <section id="digestivo" class="sistema-card">
+            <div class="sistema-info">
+                <h2>🥑 Sistema Digestivo</h2>
+                <p>Circuito encargado de la descomposición mecánica y química de los alimentos, transformándolos en moléculas absorbibles que nutren el organismo.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>Absorción</h4><p>El intestino recupera nutrientes esenciales.</p></div>
+                    <div class="detalle-item"><h4>Órganos</h4><p>Desde la boca hasta el intestino grueso.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_1m8pf1m8pf1m8pf1.png" alt="Nutrición y asimilación digestiva">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+        <section id="respiratorio" class="sistema-card">
+            <div class="sistema-info">
+                <h2>🫁 Sistema Respiratorio</h2>
+                <p>Permite el intercambio de gases vitales. Capta el oxígeno del aire exterior necesario para la energía celular y desecha el dióxido de carbono acumulado.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>Alvéolos</h4><p>Pequeñas bolsas de intercambio gaseoso.</p></div>
+                    <div class="detalle-item"><h4>Ventilación</h4><p>Acción mecánica de pulmones y diafragma.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_88ckr388ckr388ck.png" alt="Expansión pulmonar y respiración">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+        <section id="endocrino" class="sistema-card">
+            <div class="sistema-info">
+                <h2>🧪 Sistema Endocrino</h2>
+                <p>Glándulas que segregan mensajeros químicos llamados hormonas de manera directa al torrente sanguíneo, regulando el crecimiento, el ánimo y el metabolismo.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>Homeostasis</h4><p>Mantiene el equilibrio químico interno.</p></div>
+                    <div class="detalle-item"><h4>Glándulas</h4><p>Incluye tiroides, hipófisis y suprarrenales.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_one87gone87gone8.png"alt="Análisis molecular y hormonal">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+        <section id="linfatico" class="sistema-card">
+            <div class="sistema-info">
+                <h2>🛡️ Sistema Linfático</h2>
+                <p>Parte esencial del sistema inmunitario. Conduce la linfa, filtra toxinas extracelulares y produce glóbulos blancos para combatir enfermedades e infecciones.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>Inmunidad</h4><p>Los ganglios defienden contra patógenos.</p></div>
+                    <div class="detalle-item"><h4>Drenaje</h4><p>Mantiene los fluidos en balance perfecto.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_mm2ey5mm2ey5mm2e.png" alt="Protección celular e inmunología">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+        <section id="urinario" class="sistema-card">
+            <div class="sistema-info">
+                <h2>💧 Sistema Urinario</h2>
+                <p>Encargado de la purificación de la sangre a través de la filtración de residuos líquidos metabólicos, expulsándolos del cuerpo de manera controlada.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>Riñones</h4><p>Filtran litros de sangre cada día.</p></div>
+                    <div class="detalle-item"><h4>Excreción</h4><p>Elimina toxinas para evitar toxicidad.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_k99r1ek99r1ek99r.png" alt="Filtración y salud médica renal">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+        <section id="reproductor" class="sistema-card">
+            <div class="sistema-info">
+                <h2>🧬 Sistema Reproductor</h2>
+                <p>Conjunto de órganos especializados que permiten la continuidad de la especie humana mediante la producción de gametos y la regulación de hormonas sexuales.</p>
+                <div class="detalles-grid">
+                    <div class="detalle-item"><h4>Gametos</h4><p>Producción de óvulos y espermatozoides.</p></div>
+                    <div class="detalle-item"><h4>Desarrollo</h4><p>Regula características biológicas sexuales.</p></div>
+                </div>
+            </div>
+            <div class="sistema-img-container">
+                <img src="C:\Users\4ndre\OneDrive\Escritorio\sistemas aapk\Gemini_Generated_Image_1zzbea1zzbea1zzb.png" alt="Genética y reproducción biológica">
+            </div>
+            <a href="#" class="btn-subir">↑ Volver al inicio</a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Guia Anatómico de Andrea Guadalupe Vargas Crespo.</p>
+    </footer>
+
+    <script>
+        function switchSystem(index, title) {
+            // Remover estado activo de las imágenes de la galería superior
+            const images = document.querySelectorAll('.gallery-display img');
+            images.forEach(img => img.classList.remove('active'));
+            
+            // Activar la seleccionada
+            document.getElementById(`img-${index}`).classList.add('active');
+            
+            // Cambiar título del visualizador
+            document.getElementById('gallery-title').innerText = title;
+            
+            // Actualizar botones de control
+            const dots = document.querySelectorAll('.control-dot');
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>
